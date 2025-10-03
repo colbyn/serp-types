@@ -1,0 +1,25 @@
+[package]
+name = "serp-types"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1.0", features = ["preserve_order"]}
+serde_path_to_error = "0.1.20"
+regex = "1"
+once_cell = "1"
+jaq-core = "2.2"
+jaq-std  = "2.1"
+jaq-json = { version = "1.1", features = ["serde_json"] }
+anyhow = "1.0.100"
+colored = "3.0.0"
+colored_json = "5.0.0"
+sqlx = { version = "0.8.6", features = ["runtime-tokio-rustls","postgres","json","uuid","chrono","macros"] }
+
+[dependencies.autogen-serp-types]
+git = "https://github.com/colbyn/autogen-serp-types.git"
+rev = "c9ac798"
+
+[workspace]
+members = [".", "serp-explorer"]
